@@ -3,130 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lernendes Korrektursystem</title>
+  <title>Selbstlernendes Korrektursystem</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a; --danger: #dc2626;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --radius: 14px;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), #7c3aed);
-      color: #fff;
-      padding: 28px 20px;
-      text-align: center;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; padding: 28px 20px; text-align: center; }
     header h1 { margin: 0 0 6px; font-size: 1.8rem; }
-    header p { margin: 0; opacity: 0.9; }
-    main {
-      max-width: 900px;
-      margin: -30px auto 40px;
-      padding: 0 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-      padding: 22px;
-      margin-bottom: 20px;
-    }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 900px; margin: -30px auto 40px; padding: 0 16px; }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(15, 23, 42, .08); padding: 22px; margin-bottom: 20px; }
     .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
-    textarea, input[type="text"] {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 1rem;
-      font-family: inherit;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    textarea { min-height: 220px; resize: vertical; }
-    textarea:focus, input[type="text"]:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    /* Vorschlagsleiste */
-    #suggestion {
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      animation: fadeIn .25s ease;
-    }
+    textarea { width: 100%; min-height: 260px; resize: vertical; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 1rem; font-family: inherit; transition: border-color .2s, box-shadow .2s; }
+    textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+    #suggestion { display: none; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding: 12px 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; }
     #suggestion.visible { display: flex; }
     #suggestion .text { flex: 1; min-width: 200px; }
     #suggestion .source { font-size: .78rem; color: var(--muted); }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: .92rem;
-      font-weight: 600;
-      transition: background .15s, transform .05s;
-    }
-    button:active { transform: scale(0.98); }
+    button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px; font-size: .92rem; font-weight: 600; transition: background .15s, transform .05s; }
+    button:active { transform: scale(.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-ghost { background: #e2e8f0; color: var(--text); }
     .btn-ghost:hover { background: #cbd5e1; }
-
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
     .toolbar .spacer { flex: 1; }
     label.toggle { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); cursor: pointer; }
-
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
     .stat .value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
     .stat .label { font-size: .82rem; color: var(--muted); }
-
-    .add-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
-    @media (max-width: 600px) { .add-form { grid-template-columns: 1fr; } }
-
+    .status { font-size: .85rem; color: var(--muted); margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: .9rem; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; }
     .empty { color: var(--muted); font-style: italic; }
-
-    #toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(120px);
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      transition: transform .3s ease;
-      font-size: .92rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-    }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120px); background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px; transition: transform .3s ease; font-size: .92rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); max-width: 90%; }
     #toast.show { transform: translateX(-50%) translateY(0); }
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 30px; }
   </style>
@@ -134,29 +51,28 @@
 <body>
 
 <header>
-  <h1>Lernendes Korrektursystem</h1>
-  <p>Schreibt live mit, schlägt vor und wird mit jeder Entscheidung klüger.</p>
+  <h1>Selbstlernendes Korrektursystem</h1>
+  <p>Lernt beim Schreiben, verlernt Fehler und wird mit der Zeit klüger.</p>
 </header>
 
 <main>
-
   <section class="card">
     <h2>Ihr Text</h2>
-    <textarea id="editor" placeholder="Beginnen Sie zu schreiben, z. B. „Ich habe morgn eine Besprechnung mit dem Team.“"></textarea>
+    <textarea id="editor" placeholder="Schreiben Sie einfach normal weiter. Das System lernt mit."></textarea>
 
     <div id="suggestion" role="status" aria-live="polite">
       <div class="text">
         <div id="suggestionText"></div>
         <div class="source" id="suggestionSource"></div>
       </div>
-      <button class="btn-success" id="acceptBtn">Übernehmen</button>
-      <button class="btn-danger" id="rejectBtn">Ablehnen</button>
+      <button class="btn-success" id="acceptBtn">Übernehmen (Tab)</button>
+      <button class="btn-danger" id="rejectBtn">Ablehnen (Esc)</button>
     </div>
 
     <div class="toolbar">
       <label class="toggle">
         <input type="checkbox" id="autoToggle">
-        Automatisch korrigieren, wenn sicher gelernt
+        Gut bestätigte Korrekturen automatisch anwenden
       </label>
       <span class="spacer"></span>
       <button class="btn-ghost" id="clearTextBtn">Text leeren</button>
@@ -164,23 +80,16 @@
   </section>
 
   <section class="card">
-    <h2>Eigene Korrektur hinzufügen</h2>
-    <p class="empty" style="margin-top:0">Lehren Sie das System gezielt neue Korrekturen. Diese werden sofort gelernt.</p>
-    <form class="add-form" id="addForm">
-      <input type="text" id="wrongInput" placeholder="Falsch, z. B. morgn" required>
-      <input type="text" id="rightInput" placeholder="Richtig, z. B. morgen" required>
-      <button class="btn-primary" type="submit">Lernen</button>
-    </form>
-  </section>
-
-  <section class="card">
     <h2>Lernstand</h2>
     <div class="stats">
       <div class="stat"><div class="value" id="statVocab">0</div><div class="label">Gelernte Wörter</div></div>
-      <div class="stat"><div class="value" id="statCorr">0</div><div class="label">Bekannte Korrekturen</div></div>
-      <div class="stat"><div class="value" id="statAccepted">0</div><div class="label">Angenommen</div></div>
-      <div class="stat"><div class="value" id="statRejected">0</div><div class="label">Abgelehnt</div></div>
+      <div class="stat"><div class="value" id="statPairs">0</div><div class="label">Gelernte Wortfolgen</div></div>
+      <div class="stat"><div class="value" id="statCorr">0</div><div class="label">Vertrauenswürdige Korrekturen</div></div>
+      <div class="stat"><div class="value" id="statReverted">0</div><div class="label">Verlernte Fehler</div></div>
+      <div class="stat"><div class="value" id="statDays">0</div><div class="label">Lerntage</div></div>
+      <div class="stat"><div class="value" id="statAccepted">0</div><div class="label">Bestätigte Vorschläge</div></div>
     </div>
+    <p class="status" id="dictStatus"></p>
 
     <h2 style="margin-top:22px">Gelernte Korrekturen</h2>
     <div id="correctionsList"></div>
@@ -193,170 +102,253 @@
       <button class="btn-danger" id="resetBtn">Zurücksetzen</button>
     </div>
   </section>
-
 </main>
 
 <div id="toast"></div>
-<footer>Alle Daten bleiben lokal in Ihrem Browser gespeichert.</footer>
+<footer>Alle Lerndaten bleiben lokal in Ihrem Browser. Nur das deutsche Wörterbuch wird einmalig geladen.</footer>
 
 <script>
 (() => {
   "use strict";
 
   /* ---------- Konfiguration ---------- */
-  const STORAGE_KEY = "lernKorrektur_v1";
-  const LEARN_THRESHOLD = 2;       // Ab wie vielen Verwendungen gilt ein Wort als bekannt
-  const AUTO_MIN_ACCEPTS = 3;      // Mindestanzahl Annahmen für Auto-Korrektur
+  const STORAGE_KEY = "selbstlernend_v3";
+  const DICT_URL = "https://cdn.jsdelivr.net/npm/dictionary-de/index.dic";
+  const DAY_MS = 86400000;
+  const DECAY_PER_DAY = 0.98;     // Vergessenskurve: ungenutztes Wissen verblasst langsam
+  const MIN_KNOWN = 2;            // Ab so vielen Verwendungen gilt ein Wort als bekannt
+  const AUTO_MIN_GOOD = 3;        // Mindestbestätigungen für automatische Korrektur
+  const REVERT_WINDOW = 60000;    // Zurücksetzen innerhalb 60 s gilt als Ablehnung
+  const MAX_PAIRS = 40000;
+  const WORD_RE = /\p{L}+/gu;
   const BASE_WORDS = [
     "der","die","das","und","ist","nicht","ich","du","er","sie","es","wir","ihr","mit","von","zu",
     "auf","für","ein","eine","einen","dem","den","des","im","in","an","am","bei","nach","aus","auch",
     "sich","dass","wenn","oder","aber","wie","wird","werden","haben","hat","sein","sind","bin","bitte",
-    "danke","hallo","guten","tag","morgen","abend","heute","gerne","vielen","liebe","lieber","herr",
-    "frau","sehr","geehrte","geehrter","grüße","freundlichen","besprechung","termin","projekt","team",
-    "nachricht","information","entwicklung","programm","sprache","rechtschreibung","korrektur","wort",
-    "wörter","text","beispiel","computer","internet","frage","antwort","freund","freunde","arbeit",
-    "zeit","jahr","woche","haus","auto","straße","stadt","land","schule","universität","können",
-    "müssen","sollen","möchte","habe","bist","kann","muss","soll","ergebnis","problem","lösung",
-    "system","daten","funktion","seite","bitte","vielleicht","schon","noch","immer","gleich"
+    "danke","hallo","guten","tag","morgen","abend","heute","gerne","vielen","liebe","herr","frau",
+    "sehr","geehrte","grüße","besprechung","termin","projekt","team","nachricht","information"
   ];
 
-  /* ---------- Zustand laden / speichern ---------- */
-  const defaultState = () => ({
-    vocab: {},          // { wort: anzahl }
-    corrections: {},    // { falsch: { richtig: { accepted, rejected } } }
-    stats: { accepted: 0, rejected: 0 },
-    settings: { auto: false }
+  const $ = (id) => document.getElementById(id);
+  const editor = $("editor");
+
+  /* ---------- Zustand ---------- */
+  const fresh = () => ({
+    vocab: {},        // { wort: Gewicht }
+    bigram: {},       // { "vorher wort": Gewicht }
+    corr: {},         // { falsch: { richtig: { good, bad } } }
+    stats: { accepted: 0, reverted: 0, rejected: 0, implicit: 0 },
+    days: [],
+    settings: { auto: true },
+    created: Date.now(),
+    lastSeen: Date.now()
   });
 
-  let state = loadState();
-  let pending = null;   // aktueller Vorschlag { start, end, original, suggestion, source }
+  let state = load();
+  const dict = new Set(BASE_WORDS);
+  let dictLoaded = false;
+  let pending = null;
+  let lastAuto = null;          // zuletzt automatisch angewendete Korrektur
+  let prevText = editor.value;
+  let saveTimer = null;
   let analyzeTimer = null;
 
-  function loadState() {
+  function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return { ...defaultState(), ...JSON.parse(raw) };
+      const s = raw ? { ...fresh(), ...JSON.parse(raw) } : fresh();
+      decay(s);
+      return s;
     } catch {
-      return defaultState();
+      return fresh();
+    }
+  }
+
+  // Vergessen: Gewichte verblassen über die Zeit, sodass alte Fehler von selbst verschwinden
+  function decay(s) {
+    const days = Math.floor((Date.now() - s.lastSeen) / DAY_MS);
+    if (days < 1) return;
+    const f = Math.pow(DECAY_PER_DAY, days);
+    for (const k in s.vocab) { s.vocab[k] *= f; if (s.vocab[k] < 0.3) delete s.vocab[k]; }
+    for (const k in s.bigram) { s.bigram[k] *= f; if (s.bigram[k] < 0.3) delete s.bigram[k]; }
+    for (const w in s.corr) {
+      for (const r in s.corr[w]) {
+        const c = s.corr[w][r];
+        c.good *= f; c.bad *= f;
+        if (c.good + c.bad < 0.3) delete s.corr[w][r];
+      }
+      if (!Object.keys(s.corr[w]).length) delete s.corr[w];
     }
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      state.lastSeen = Date.now();
+      if (Object.keys(state.bigram).length > MAX_PAIRS) {
+        const top = Object.entries(state.bigram).sort((a, b) => b[1] - a[1]).slice(0, Math.floor(MAX_PAIRS * 0.75));
+        state.bigram = Object.fromEntries(top);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        toast("Speicher voll. Bitte Wissen exportieren oder zurücksetzen.");
+      }
+    }, 400);
+  }
+
+  /* ---------- Datenbank: deutsches Wörterbuch laden ---------- */
+  async function loadDictionary() {
+    try {
+      const res = await fetch(DICT_URL);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const lines = (await res.text()).split("\n");
+      for (let i = 1; i < lines.length; i++) {
+        const w = lines[i].split("/")[0].trim().toLowerCase();
+        if (w && /^\p{L}+$/u.test(w)) dict.add(w);
+      }
+      dictLoaded = true;
+    } catch {
+      dictLoaded = false;
+    }
+    $("dictStatus").textContent = dictLoaded
+      ? `Wörterbuch geladen: ${dict.size.toLocaleString("de-DE")} Wörter als Grundwissen.`
+      : "Wörterbuch nicht erreichbar (offline?). Es wird nur das selbst Gelernte genutzt.";
+    renderStats();
   }
 
   /* ---------- Hilfsfunktionen ---------- */
-  const $ = (id) => document.getElementById(id);
-  const editor = $("editor");
-
-  const baseSet = new Set(BASE_WORDS.map(w => w.toLowerCase()));
-
-  function isKnown(word) {
-    const w = word.toLowerCase();
-    return baseSet.has(w) || (state.vocab[w] || 0) >= LEARN_THRESHOLD;
-  }
-
-  // Levenshtein-Distanz (Anzahl der Änderungen zwischen zwei Wörtern)
-  function levenshtein(a, b) {
+  function lev(a, b) {
     if (a === b) return 0;
     if (!a.length) return b.length;
     if (!b.length) return a.length;
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
-      const curr = [i];
+      const cur = [i];
       for (let j = 1; j <= b.length; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       }
-      prev = curr;
+      prev = cur;
     }
     return prev[b.length];
   }
 
-  function matchCase(original, replacement) {
-    if (original[0] && original[0] === original[0].toUpperCase() && original[0] !== original[0].toLowerCase()) {
-      return replacement.charAt(0).toUpperCase() + replacement.slice(1);
-    }
-    return replacement;
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function toast(message) {
+  function matchCase(original, replacement) {
+    const f = original.charAt(0);
+    return f && f === f.toUpperCase() && f !== f.toLowerCase()
+      ? replacement.charAt(0).toUpperCase() + replacement.slice(1)
+      : replacement;
+  }
+
+  function toast(msg) {
     const t = $("toast");
-    t.textContent = message;
+    t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2800);
+    t._timer = setTimeout(() => t.classList.remove("show"), 3000);
   }
 
-  /* ---------- Vorschlagslogik ---------- */
-  function getLearnedCorrection(word) {
-    const entry = state.corrections[word.toLowerCase()];
+  function markDay() {
+    const d = new Date().toISOString().slice(0, 10);
+    if (!state.days.includes(d)) state.days.push(d);
+  }
+
+  const isKnown = (w) => dict.has(w) || (state.vocab[w] || 0) >= MIN_KNOWN;
+
+  /* ---------- Lernen ---------- */
+  function learnWord(w, prev, weight = 1) {
+    w = w.toLowerCase();
+    state.vocab[w] = (state.vocab[w] || 0) + weight;
+    if (prev) {
+      const k = prev + " " + w;
+      state.bigram[k] = (state.bigram[k] || 0) + weight;
+    }
+    markDay();
+    saveState();
+  }
+
+  // kind: "good" = bestätigt, "bad" = abgelehnt oder zurückgesetzt
+  function bump(wrong, right, kind, weight = 1) {
+    const w = wrong.toLowerCase(), r = right.toLowerCase();
+    state.corr[w] = state.corr[w] || {};
+    const c = state.corr[w][r] = state.corr[w][r] || { good: 0, bad: 0 };
+    c[kind] += weight;
+    saveState();
+  }
+
+  const trust = (c) => c.good - c.bad * 2;
+
+  function bestPair(w) {
+    const entry = state.corr[w];
     if (!entry) return null;
     let best = null;
-    let bestScore = -Infinity;
-    for (const [right, stat] of Object.entries(entry)) {
-      const score = stat.accepted * 2 - stat.rejected * 3;
-      if (score > bestScore && stat.accepted > 0) {
-        bestScore = score;
-        best = { right, stat };
+    for (const [right, c] of Object.entries(entry)) {
+      const t = trust(c);
+      if (c.good > 0 && t > 0 && (!best || t > best.t)) {
+        best = { right, good: c.good, bad: c.bad, t };
       }
     }
     return best;
   }
 
-  function getFuzzySuggestion(word) {
-    const w = word.toLowerCase();
+  /* ---------- Vorschläge ---------- */
+  function fuzzy(w, prev) {
     if (w.length < 3) return null;
-
-    const maxDist = w.length <= 4 ? 1 : 2;
-    const candidates = new Set([...baseSet, ...Object.keys(state.vocab).filter(k => state.vocab[k] >= LEARN_THRESHOLD)]);
-    const rejectedFor = state.corrections[w] || {};
-
+    const maxD = w.length <= 4 ? 1 : 2;
+    const pairs = state.corr[w] || {};
     let best = null;
-    for (const cand of candidates) {
-      if (cand === w) continue;
-      const d = levenshtein(w, cand);
-      if (d === 0 || d > maxDist) continue;
 
-      // Vorschläge, die der Nutzer wiederholt abgelehnt hat, unterdrücken
-      const rej = rejectedFor[cand];
-      if (rej && rej.rejected >= 2 && rej.rejected > (rej.accepted || 0)) continue;
+    const consider = (cand) => {
+      if (cand === w || Math.abs(cand.length - w.length) > maxD) return;
+      const d = lev(w, cand);
+      if (d === 0 || d > maxD) return;
+      const p = pairs[cand];
+      if (p && trust(p) < 0) return;          // bereits verlernt
+      const freq = state.vocab[cand] || 0;
+      const ctx = prev ? (state.bigram[prev + " " + cand] || 0) : 0;
+      const score = (dict.has(cand) ? 3 : 0) + Math.log1p(freq) * 2 + Math.log1p(ctx) * 3 - d * 2;
+      if (!best || score > best.score) best = { word: cand, score };
+    };
 
-      const freq = (state.vocab[cand] || 0) + (baseSet.has(cand) ? 2 : 0);
-      const score = freq - d * 5;
-      if (!best || score > best.score) best = { word: cand, score, distance: d };
-    }
-    return best ? { right: best.word, source: "Ähnliches bekanntes Wort" } : null;
+    for (const c of dict) consider(c);
+    for (const k in state.vocab) if (state.vocab[k] >= MIN_KNOWN) consider(k);
+    return best && best.score > 0 ? best : null;
   }
 
-  // Wort direkt vor dem Cursor, nur wenn es bereits abgeschlossen ist (folgendes Trennzeichen)
   function wordBeforeCaret() {
     const pos = editor.selectionStart;
-    const before = editor.value.slice(0, pos);
-    const m = before.match(/([\p{L}]+)([^\p{L}]+)$/u);
+    const m = editor.value.slice(0, pos).match(/(\p{L}+)(\P{L}+)$/u);
     if (!m) return null;
     const start = pos - m[0].length;
     return { word: m[1], start, end: start + m[1].length };
   }
 
+  function prevWordBefore(pos) {
+    const m = editor.value.slice(0, pos).match(/(\p{L}+)\P{L}*$/u);
+    return m ? m[1].toLowerCase() : null;
+  }
+
   function applyCorrection(info, right) {
     const text = editor.value;
-    const current = text.slice(info.start, info.end);
-    if (current !== info.original) return false; // Text wurde inzwischen verändert
-    const replacement = matchCase(info.original, right);
-    editor.value = text.slice(0, info.start) + replacement + text.slice(info.end);
-    const newCaret = info.start + replacement.length;
-    editor.setSelectionRange(newCaret, newCaret);
+    if (text.slice(info.start, info.end) !== info.original) return false;
+    const rep = matchCase(info.original, right);
+    editor.value = text.slice(0, info.start) + rep + text.slice(info.end);
+    const caret = info.start + rep.length;
+    editor.setSelectionRange(caret, caret);
+    prevText = editor.value;
     return true;
   }
 
-  function showSuggestion(info, right, source) {
-    pending = { ...info, suggestion: right, source };
+  function showSuggestion(p) {
+    pending = p;
     $("suggestionText").innerHTML =
-      `Meinten Sie <strong></strong>? <span style="color:var(--muted)">(statt „${escapeHtml(info.original)}“)</span>`;
-    $("suggestionText").querySelector("strong").textContent = right;
-    $("suggestionSource").textContent = source;
+      `Meinten Sie <strong></strong>? <span style="color:var(--muted)">(statt „${escapeHtml(p.original)}“)</span>`;
+    $("suggestionText").querySelector("strong").textContent = p.suggestion;
+    $("suggestionSource").textContent = p.source;
     $("suggestion").classList.add("visible");
   }
 
@@ -365,192 +357,177 @@
     $("suggestion").classList.remove("visible");
   }
 
-  function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function learnWord(word) {
-    const w = word.toLowerCase();
-    state.vocab[w] = (state.vocab[w] || 0) + 1;
-  }
-
   function analyze() {
     const info = wordBeforeCaret();
-    if (!info) { hideSuggestion(); return; }
+    if (!info) return hideSuggestion();
+    const w = info.word.toLowerCase();
+    if (w.length < 2 || isKnown(w)) return hideSuggestion();
 
-    const original = info.word;
-    const lower = original.toLowerCase();
-
-    // Gelerntes Vokabular fortschreiben, wenn das Wort korrekt aussieht
-    if (isKnown(original)) {
-      learnWord(original);
-      saveState();
-      hideSuggestion();
-      updateStats();
-      return;
+    const prev = prevWordBefore(info.start);
+    const learned = bestPair(w);
+    let choice = null;
+    if (learned) {
+      choice = { right: learned.right, source: `Gelernt: ${learned.good.toFixed(1)} Bestätigungen, ${learned.bad.toFixed(1)} Ablehnungen` };
+    } else {
+      const f = fuzzy(w, prev);
+      if (f) choice = { right: f.word, source: "Vorschlag aus Wörterbuch und Lernverlauf" };
     }
+    if (!choice) return hideSuggestion();
 
-    const learned = getLearnedCorrection(lower);
-    const fuzzy = learned ? null : getFuzzySuggestion(original);
-    const choice = learned
-      ? { right: learned.right, source: `Gelernt aus ${learned.stat.accepted}× Annahme` }
-      : fuzzy;
+    const payload = { start: info.start, end: info.end, original: info.word, suggestion: choice.right, source: choice.source, prev };
 
-    if (!choice) { hideSuggestion(); return; }
-
-    const payload = { ...info, original };
-
-    // Automatische Korrektur bei sicher gelernten Korrekturen
-    if (state.settings.auto && learned && learned.stat.accepted >= AUTO_MIN_ACCEPTS && learned.stat.rejected === 0) {
+    if (state.settings.auto && learned && learned.good >= AUTO_MIN_GOOD && learned.bad === 0) {
       if (applyCorrection(payload, choice.right)) {
-        recordAccept(lower, choice.right, false);
-        toast(`Automatisch korrigiert: „${original}“ → „${choice.right}“`);
+        lastAuto = { wrong: info.word.toLowerCase(), right: choice.right.toLowerCase(), time: Date.now() };
+        toast(`Automatisch korrigiert: „${info.word}“ → „${choice.right}“ (zurücksetzen, um es zu verlernen)`);
         hideSuggestion();
-        analyzeTimerCleanup();
+        renderStats();
         return;
       }
     }
-
-    showSuggestion(payload, choice.right, choice.source);
+    showSuggestion(payload);
   }
 
-  function analyzeTimerCleanup() {
-    updateStats();
-    renderCorrections();
+  /* ---------- Passives Lernen aus dem Schreiben ---------- */
+  // Wort wurde abgeschlossen (Leerzeichen/Satzzeichen getippt)
+  function countCompletedWord(info) {
+    const w = info.word.toLowerCase();
+    if (w.length < 2) return;
+    const prev = prevWordBefore(info.start);
+    // Vermutlicher Tippfehler wird nur gelernt, wenn er wiederholt auftaucht
+    if (!dict.has(w) && !(state.vocab[w] >= 1) && fuzzy(w, prev)) {
+      state.vocab[w] = (state.vocab[w] || 0) + 0.2;
+      saveState();
+      return;
+    }
+    learnWord(w, prev, 1);
   }
 
-  /* ---------- Feedback / Lernen ---------- */
-  function recordAccept(wrongLower, right, countStat = true) {
-    const rightLower = right.toLowerCase();
-    if (!state.corrections[wrongLower]) state.corrections[wrongLower] = {};
-    const entry = state.corrections[wrongLower][rightLower] || { accepted: 0, rejected: 0 };
-    entry.accepted++;
-    state.corrections[wrongLower][rightLower] = entry;
-    learnWord(rightLower);
-    learnWord(rightLower); // richtige Schreibweise stärker gewichten
-    if (countStat) state.stats.accepted++;
-    saveState();
+  // Erkennt Änderungen an bereits abgeschlossenen Wörtern (eigene Korrekturen oder Rücknahmen)
+  function learnFromEdits(oldT, newT) {
+    const a = [...oldT.matchAll(WORD_RE)];
+    const b = [...newT.matchAll(WORD_RE)];
+    if (a.length !== b.length) return;
+
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i][0], y = b[i][0];
+      if (x === y) continue;
+      const xEnd = a[i].index + x.length;
+      const yEnd = b[i].index + y.length;
+      if (xEnd >= oldT.length || yEnd >= newT.length) continue; // Wort wird noch getippt
+      const xl = x.toLowerCase(), yl = y.toLowerCase();
+      if (xl.length < 3 || lev(xl, yl) > 2) continue;
+
+      // Rücknahme einer automatischen Korrektur -> die Korrektur wird verlernt
+      if (lastAuto && Date.now() - lastAuto.time < REVERT_WINDOW && yl === lastAuto.wrong && xl === lastAuto.right) {
+        bump(lastAuto.wrong, lastAuto.right, "bad", 3);
+        learnWord(lastAuto.wrong, null, 3);
+        state.vocab[lastAuto.right] = Math.max(0, (state.vocab[lastAuto.right] || 0) - 2);
+        state.stats.reverted++;
+        toast(`Verlernt: „${lastAuto.right}“ wird nicht mehr für „${lastAuto.wrong}“ vorgeschlagen.`);
+        lastAuto = null;
+        saveState();
+        renderStats();
+        continue;
+      }
+
+      // Eigene Korrektur -> positives Signal
+      bump(xl, yl, "good", 1);
+      learnWord(yl, null, 2);
+      state.stats.implicit++;
+    }
   }
 
-  function recordReject(wrongLower, right) {
-    const rightLower = right.toLowerCase();
-    if (!state.corrections[wrongLower]) state.corrections[wrongLower] = {};
-    const entry = state.corrections[wrongLower][rightLower] || { accepted: 0, rejected: 0 };
-    entry.rejected++;
-    state.corrections[wrongLower][rightLower] = entry;
-    state.stats.rejected++;
-    saveState();
-  }
+  /* ---------- Eingabe-Events ---------- */
+  editor.addEventListener("input", (e) => {
+    const type = e.inputType || "";
+    const data = e.data || "";
+
+    if (type === "insertText" && data && !/\p{L}/u.test(data)) {
+      const info = wordBeforeCaret();
+      if (info) countCompletedWord(info);
+    }
+
+    learnFromEdits(prevText, editor.value);
+    prevText = editor.value;
+
+    clearTimeout(analyzeTimer);
+    analyzeTimer = setTimeout(analyze, 150);
+  });
+
+  editor.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && pending) { e.preventDefault(); $("acceptBtn").click(); }
+    else if (e.key === "Escape" && pending) { e.preventDefault(); $("rejectBtn").click(); }
+  });
 
   $("acceptBtn").addEventListener("click", () => {
     if (!pending) return;
-    const { original, suggestion, start, end } = pending;
-    if (applyCorrection({ start, end, original }, suggestion)) {
-      recordAccept(original.toLowerCase(), suggestion);
-      toast(`Gelernt: „${original}“ → „${suggestion}“`);
+    const p = pending;
+    if (applyCorrection(p, p.suggestion)) {
+      bump(p.original, p.suggestion, "good", 2);
+      learnWord(p.suggestion, p.prev, 2);
+      state.stats.accepted++;
+      saveState();
+      toast(`Gelernt: „${p.original}“ → „${p.suggestion}“`);
     }
     hideSuggestion();
-    updateStats();
-    renderCorrections();
+    renderStats();
     editor.focus();
   });
 
   $("rejectBtn").addEventListener("click", () => {
     if (!pending) return;
-    recordReject(pending.original.toLowerCase(), pending.suggestion);
-    toast("Verstanden – dieser Vorschlag wird seltener gemacht.");
-    hideSuggestion();
-    updateStats();
-    editor.focus();
-  });
-
-  // Manuelles Lehren
-  $("addForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const wrong = $("wrongInput").value.trim().toLowerCase();
-    const right = $("rightInput").value.trim();
-    if (!wrong || !right || wrong === right.toLowerCase()) {
-      toast("Bitte zwei unterschiedliche Wörter eingeben.");
-      return;
-    }
-    if (!state.corrections[wrong]) state.corrections[wrong] = {};
-    const rl = right.toLowerCase();
-    const entry = state.corrections[wrong][rl] || { accepted: 0, rejected: 0 };
-    entry.accepted += AUTO_MIN_ACCEPTS; // manuell gelernte Korrekturen sofort vertrauenswürdig
-    state.corrections[wrong][rl] = entry;
-    learnWord(rl); learnWord(rl); learnWord(rl);
+    bump(pending.original, pending.suggestion, "bad", 1);
+    state.stats.rejected++;
     saveState();
-    $("wrongInput").value = "";
-    $("rightInput").value = "";
-    toast(`Neue Korrektur gelernt: „${wrong}“ → „${right}“`);
-    updateStats();
-    renderCorrections();
-  });
-
-  /* ---------- Editor-Events ---------- */
-  editor.addEventListener("input", () => {
-    clearTimeout(analyzeTimer);
-    analyzeTimer = setTimeout(analyze, 120);
-  });
-
-  editor.addEventListener("keydown", (e) => {
-    if (e.key === "Tab" && pending) {
-      e.preventDefault();
-      $("acceptBtn").click();
-    } else if (e.key === "Escape" && pending) {
-      e.preventDefault();
-      $("rejectBtn").click();
-    }
+    toast("Verstanden. Dieser Vorschlag wird seltener gemacht.");
+    hideSuggestion();
+    renderStats();
+    editor.focus();
   });
 
   $("autoToggle").addEventListener("change", (e) => {
     state.settings.auto = e.target.checked;
     saveState();
-    toast(state.settings.auto ? "Automatische Korrektur aktiviert" : "Automatische Korrektur deaktiviert");
+    toast(state.settings.auto ? "Automatische Anwendung aktiviert" : "Automatische Anwendung deaktiviert");
   });
 
   $("clearTextBtn").addEventListener("click", () => {
     editor.value = "";
+    prevText = "";
     hideSuggestion();
     editor.focus();
   });
 
   /* ---------- Anzeige ---------- */
-  function updateStats() {
-    const vocabCount = Object.keys(state.vocab).filter(k => state.vocab[k] >= LEARN_THRESHOLD).length;
-    let corrCount = 0;
-    for (const wrong in state.corrections) {
-      for (const right in state.corrections[wrong]) {
-        if (state.corrections[wrong][right].accepted > 0) corrCount++;
-      }
-    }
-    $("statVocab").textContent = vocabCount;
-    $("statCorr").textContent = corrCount;
-    $("statAccepted").textContent = state.stats.accepted;
-    $("statRejected").textContent = state.stats.rejected;
-    $("autoToggle").checked = !!state.settings.auto;
-  }
-
-  function renderCorrections() {
-    const list = $("correctionsList");
+  function renderStats() {
+    const vocabKeys = Object.keys(state.vocab).filter(k => state.vocab[k] >= MIN_KNOWN);
+    let trusted = 0;
     const rows = [];
-    for (const wrong in state.corrections) {
-      for (const right in state.corrections[wrong]) {
-        const s = state.corrections[wrong][right];
-        if (s.accepted > 0) rows.push({ wrong, right, ...s });
-      }
+    for (const w in state.corr) for (const r in state.corr[w]) {
+      const c = state.corr[w][r];
+      if (trust(c) > 0) { trusted++; rows.push({ w, r, c }); }
     }
-    rows.sort((a, b) => b.accepted - a.accepted);
+    rows.sort((a, b) => trust(b.c) - trust(a.c));
 
+    $("statVocab").textContent = vocabKeys.length;
+    $("statPairs").textContent = Object.keys(state.bigram).length;
+    $("statCorr").textContent = trusted;
+    $("statReverted").textContent = state.stats.reverted;
+    $("statDays").textContent = state.days.length;
+    $("statAccepted").textContent = state.stats.accepted;
+    $("autoToggle").checked = !!state.settings.auto;
+
+    const list = $("correctionsList");
     if (!rows.length) {
-      list.innerHTML = `<p class="empty">Noch keine Korrekturen gelernt. Nehmen Sie einen Vorschlag an oder fügen Sie oben eine Korrektur hinzu.</p>`;
+      list.innerHTML = `<p class="empty">Noch keine gesicherten Korrekturen. Das System lernt, während Sie schreiben.</p>`;
       return;
     }
-    const body = rows.slice(0, 50).map(r =>
-      `<tr><td>${escapeHtml(r.wrong)}</td><td>→</td><td>${escapeHtml(r.right)}</td><td>${r.accepted}</td><td>${r.rejected}</td></tr>`
+    const body = rows.slice(0, 50).map(x =>
+      `<tr><td>${escapeHtml(x.w)}</td><td>→</td><td>${escapeHtml(x.r)}</td><td>${x.c.good.toFixed(1)}</td><td>${x.c.bad.toFixed(1)}</td></tr>`
     ).join("");
     list.innerHTML = `<table>
-      <thead><tr><th>Falsch</th><th></th><th>Richtig</th><th>Angenommen</th><th>Abgelehnt</th></tr></thead>
+      <thead><tr><th>Falsch</th><th></th><th>Richtig</th><th>Vertrauen+</th><th>Vertrauen−</th></tr></thead>
       <tbody>${body}</tbody></table>`;
   }
 
@@ -560,7 +537,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "korrektur-wissen.json";
+    a.download = "selbstlernend-wissen.json";
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -574,12 +551,11 @@
     reader.onload = () => {
       try {
         const data = JSON.parse(reader.result);
-        if (!data.vocab || !data.corrections) throw new Error("Ungültiges Format");
-        state = { ...defaultState(), ...data };
+        if (!data.vocab || !data.corr) throw new Error("ungültig");
+        state = { ...fresh(), ...data };
         saveState();
-        updateStats();
-        renderCorrections();
-        toast("Wissen erfolgreich importiert");
+        renderStats();
+        toast("Wissen importiert");
       } catch {
         toast("Import fehlgeschlagen: Datei ungültig.");
       }
@@ -590,17 +566,17 @@
 
   $("resetBtn").addEventListener("click", () => {
     if (!confirm("Wirklich alles Gelernte löschen?")) return;
-    state = defaultState();
-    saveState();
+    state = fresh();
+    clearTimeout(saveTimer);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     hideSuggestion();
-    updateStats();
-    renderCorrections();
+    renderStats();
     toast("Lernstand zurückgesetzt");
   });
 
   /* ---------- Start ---------- */
-  updateStats();
-  renderCorrections();
+  renderStats();
+  loadDictionary();
 })();
 </script>
 </body>
